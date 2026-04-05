@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UE27 — Probabilités & Réponses types</title>
+<style>
+  :root {
+    --bg:#ffffff;--bg2:#f7f6f3;--bg3:#eeede8;
+    --text:#1a1a18;--text2:#555550;--text3:#888780;
+    --border:rgba(0,0,0,0.1);
+    --hot:#993C1D;--hot-bg:#FAECE7;--hot-bar:#D85A30;
+    --warm:#854F0B;--warm-bg:#FAEEDA;--warm-bar:#EF9F27;
+    --cool:#185FA5;--cool-bg:#E6F1FB;--cool-bar:#378ADD;
+    --cold:#5F5E5A;--cold-bg:#F1EFE8;--cold-bar:#888780;
+    --purple:#534AB7;--purple-bg:#EEEDFE;
+    --teal:#0F6E56;--teal-bg:#E1F5EE;
+    --r8:8px;--r12:12px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--bg3);color:var(--text);line-height:1.8;padding:2rem 1rem 5rem;}
+  .page{max-width:900px;margin:0 auto;}
+
+  /* HEADER */
+  .header{background:var(--bg);border-radius:16px;padding:2.5rem 3rem 2rem;border:0.5px solid var(--border);margin-bottom:1.5rem;}
+  .header h1{font-size:24px;font-weight:700;letter-spacing:-0.02em;margin-bottom:0.3rem;}
+  .header p{font-size:13px;color:var(--text3);font-family:'Helvetica Neue',Arial,sans-serif;}
+
+  /* TABLEAU ANNALES */
+  .annales-wrap{background:var(--bg);border-radius:16px;padding:2rem 3rem;border:0.5px solid var(--border);margin-bottom:1.5rem;overflow-x:auto;}
+  .annales-wrap h2{font-size:16px;font-weight:700;font-family:'Helvetica Neue',Arial,sans-serif;margin-bottom:1.2rem;}
+  table.ann{width:100%;border-collapse:collapse;font-size:12.5px;}
+  table.ann th{font-family:'Helvetica Neue',Arial,sans-serif;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text3);padding:8px 10px;border-bottom:1.5px solid var(--border);text-align:left;white-space:nowrap;}
+  table.ann td{padding:9px 10px;border-bottom:0.5px solid var(--border);vertical-align:top;line-height:1.55;}
+  table.ann tr:last-child td{border-bottom:none;}
+  table.ann td.yr{font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:700;color:var(--text2);white-space:nowrap;}
+  table.ann td.s{font-size:12px;}
+  table.ann td.s .qi{color:var(--text3);font-family:'Helvetica Neue',Arial,sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;margin-bottom:2px;}
+  table.ann td.s .qb{margin-bottom:7px;}
+  table.ann td.s .qb:last-child{margin-bottom:0;}
+  .na{color:var(--text3);font-style:italic;font-size:12px;}
+  .new-q{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:10px;background:var(--hot-bg);color:var(--hot);font-family:'Helvetica Neue',Arial,sans-serif;margin-left:4px;}
+
+  /* PROBAS */
+  .probas-wrap{background:var(--bg);border-radius:16px;padding:2rem 3rem;border:0.5px solid var(--border);margin-bottom:1.5rem;}
+  .probas-wrap h2{font-size:16px;font-weight:700;font-family:'Helvetica Neue',Arial,sans-serif;margin-bottom:0.4rem;}
+  .probas-wrap .sub{font-size:12px;color:var(--text3);font-family:'Helvetica Neue',Arial,sans-serif;margin-bottom:1.2rem;}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:1.2rem;}
+  .leg{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--text2);font-family:'Helvetica Neue',Arial,sans-serif;}
+  .dot{width:9px;height:9px;border-radius:50%;}
+  table.prob{width:100%;border-collapse:collapse;font-size:13px;}
+  table.prob th{font-family:'Helvetica Neue',Arial,sans-serif;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text3);padding:8px 10px;border-bottom:1.5px solid var(--border);text-align:left;}
+  table.prob td{padding:9px 10px;border-bottom:0.5px solid var(--border);vertical-align:middle;line-height:1.5;}
+  table.prob tr:last-child td{border-bottom:none;}
+  .bar-w{display:flex;align-items:center;gap:8px;}
+  .bar{height:8px;border-radius:4px;min-width:3px;}
+  .pct{font-family:'Helvetica Neue',Arial,sans-serif;font-size:12.5px;font-weight:700;min-width:38px;}
+  .badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;font-family:'Helvetica Neue',Arial,sans-serif;}
+  .b-hot{background:var(--hot-bg);color:var(--hot);}
+  .b-warm{background:var(--warm-bg);color:var(--warm);}
+  .b-cool{background:var(--cool-bg);color:var(--cool);}
+  .b-cold{background:var(--cold-bg);color:var(--cold);}
+
+  /* QUESTIONS + RÉPONSES */
+  .qr-section{margin-bottom:1.5rem;}
+  .qr-card{background:var(--bg);border-radius:16px;border:0.5px solid var(--border);overflow:hidden;margin-bottom:1rem;}
+  .qr-head{padding:1.2rem 2rem;border-bottom:0.5px solid var(--border);display:flex;align-items:flex-start;gap:14px;}
+  .qr-proba{flex-shrink:0;margin-top:2px;}
+  .qr-qtitle{font-size:15px;font-weight:700;line-height:1.5;font-family:'Helvetica Neue',Arial,sans-serif;}
+  .qr-ref{font-size:11.5px;color:var(--text3);font-family:'Helvetica Neue',Arial,sans-serif;margin-top:3px;}
+  .qr-body{padding:1.5rem 2rem;}
+  .qr-body h3{font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--text3);margin:1.1rem 0 0.5rem;}
+  .qr-body h3:first-child{margin-top:0;}
+  .qr-body p{font-size:14px;line-height:1.85;margin-bottom:0.5rem;color:var(--text);}
+  .qr-body ul{padding-left:1.3rem;margin-bottom:0.5rem;}
+  .qr-body li{font-size:14px;line-height:1.85;margin-bottom:0.2rem;color:var(--text);}
+  .qr-body .def{background:var(--teal-bg);border-left:3px solid var(--teal);padding:0.7rem 1rem;border-radius:0 var(--r8) var(--r8) 0;margin:0.8rem 0;font-size:13.5px;line-height:1.8;}
+  .qr-body .ex{background:var(--purple-bg);border-left:3px solid var(--purple);padding:0.7rem 1rem;border-radius:0 var(--r8) var(--r8) 0;margin:0.8rem 0;font-size:13.5px;line-height:1.8;}
+  .qr-body .warn{background:var(--warm-bg);border-left:3px solid var(--warm-bar);padding:0.7rem 1rem;border-radius:0 var(--r8) var(--r8) 0;margin:0.8rem 0;font-size:13.5px;line-height:1.8;}
+  .qr-body .cite{font-style:italic;color:var(--text2);border-left:2px solid var(--border);padding-left:0.8rem;margin:0.6rem 0;font-size:13.5px;}
+  .qr-body .label{font-family:'Helvetica Neue',Arial,sans-serif;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:0.3rem;}
+  .section-title{font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--text3);margin:2rem 0 1rem;padding-bottom:0.4rem;border-bottom:0.5px solid var(--border);}
+  @media(max-width:640px){.header,.annales-wrap,.probas-wrap,.qr-body,.qr-head{padding-left:1.2rem;padding-right:1.2rem;}}
+  @media print{body{background:white;padding:0;}.page{max-width:100%;}.qr-card{break-inside:avoid;}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <h1>UE 27 — Probabilités & Réponses types</h1>
+  <p>Session 1 · Avril 2026 · Basé sur 6 sujets d'annales (2022-23 à 2024-25)</p>
+</div>
+
+<!-- ══════════════ TABLEAU ANNALES ══════════════ -->
+<div class="annales-wrap">
+<h2>Toutes les annales disponibles</h2>
+<table class="ann">
+  <thead>
+    <tr>
+      <th style="width:9%">Année</th>
+      <th style="width:45.5%">Session 1 (avril)</th>
+      <th style="width:45.5%">Session 2 (juin)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="yr">2022-23</td>
+      <td class="s"><span class="na">Non disponible</span></td>
+      <td class="s">
+        <div class="qb"><div class="qi">Q1</div>Neurotica — lettre Fliess 21/09/1897, définir, abandon, naissance de la psychanalyse</div>
+        <div class="qb"><div class="qi">Q2</div>Formations de l'ICS — définition, 4 types, exemple TD commenté</div>
+        <div class="qb"><div class="qi">Q3</div>Travail du rêve — définition + 4 mécanismes + 2 exemples de cours</div>
+        <div class="qb"><div class="qi">Q4</div>Principe de plaisir (1920) — définition + 2 phénomènes cliniques</div>
+        <div class="qb"><div class="qi">Q5</div>Complexe d'Œdipe — 3 conséquences sur l'adulte</div>
+        <div class="qb"><div class="qi">Q6</div>Transfert — définition, exemple TD, obstacle et outil</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="yr">2023-24</td>
+      <td class="s">
+        <div class="qb"><div class="qi">Q1</div>Neurotica — lettre Fliess, abandon, naissance psychanalyse</div>
+        <div class="qb"><div class="qi">Q2</div>Travail du rêve — définition + 4 mécanismes</div>
+        <div class="qb"><div class="qi">Q3</div>Pulsion — 4 termes + connue par quoi dans la vie psychique</div>
+        <div class="qb"><div class="qi">Q4</div>Formations de l'ICS — définition, 4 types, exemple TD</div>
+        <div class="qb"><div class="qi">Q5</div>Complexe d'Œdipe — 3 conséquences sur l'adulte</div>
+        <div class="qb"><div class="qi">Q6</div>Principe de plaisir (1920) — définition + 2 phénomènes cliniques</div>
+      </td>
+      <td class="s">
+        <div class="qb"><div class="qi">Q1</div>Neurotica — même question</div>
+        <div class="qb"><div class="qi">Q2</div>Formations de l'ICS — définition, 4 types, exemple TD</div>
+        <div class="qb"><div class="qi">Q3</div>Pulsion — 4 termes + connue par quoi</div>
+        <div class="qb"><div class="qi">Q4</div>Travail du rêve — définition + 4 mécanismes</div>
+        <div class="qb"><div class="qi">Q5</div>Narcissisme — définition, pathologique ou non, exemple libidinal</div>
+        <div class="qb"><div class="qi">Q6</div>Principe de plaisir (1920) — même question</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="yr">2024-25</td>
+      <td class="s">
+        <div class="qb"><div class="qi">Q1</div>Neurotica — principes, exemple TD, raisons de l'abandon 1897</div>
+        <div class="qb"><div class="qi">Q2</div>Formations de l'ICS — définition, 4 exemples, analyser un type</div>
+        <div class="qb"><div class="qi">Q3</div>Formation réactionnelle — définition + période de mise en place</div>
+        <div class="qb"><div class="qi">Q4</div>Pulsion — 4 termes + connue par quoi dans la vie psychique</div>
+        <div class="qb"><div class="qi">Q5</div>Petit Hans — aspects théoriques + formation du symptôme phobique</div>
+        <div class="qb"><div class="qi">Q6</div>Étiologie plurifactorielle + principes thérapeutiques</div>
+      </td>
+      <td class="s">
+        <div class="qb"><div class="qi">Q1</div>Hystérie — définition, théories étiologiques, exemple clinique + formation du symptôme <span class="new-q">nouveau</span></div>
+        <div class="qb"><div class="qi">Q2</div>Travail du rêve — définition + mécanismes + 2 exemples précis de TD</div>
+        <div class="qb"><div class="qi">Q3</div>Aspects scandaleux de la théorie freudienne à leur publication <span class="new-q">nouveau</span></div>
+        <div class="qb"><div class="qi">Q4</div>Maladies mentales uniquement liées aux expériences infantiles ? <span class="new-q">nouveau</span></div>
+        <div class="qb"><div class="qi">Q5</div>Narcissisme — définition, pathologique ou non, exemple libidinal</div>
+        <div class="qb"><div class="qi">Q6</div>Complexe d'Œdipe — 3 conséquences sur l'adulte</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="yr" style="color:var(--hot);font-weight:700;">2025-26</td>
+      <td class="s" style="background:var(--hot-bg);"><span style="font-size:12px;color:var(--hot);font-family:'Helvetica Neue',Arial,sans-serif;font-weight:700;">→ Ton examen · Avril 2026</span></td>
+      <td class="s"><span class="na">—</span></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ══════════════ TABLEAU PROBAS ══════════════ -->
+<div class="probas-wrap">
+<h2>Probabilités pour la session 1 — Avril 2026</h2>
+<p class="sub">Calculées sur 6 sujets. La S2 2025 est prise en compte — ce qui vient d'y tomber revient moins probablement.</p>
+<div class="legend">
+  <span class="leg"><span class="dot" style="background:var(--hot-bar)"></span>Très probable (&gt;80%)</span>
+  <span class="leg"><span class="dot" style="background:var(--warm-bar)"></span>Probable (50-79%)</span>
+  <span class="leg"><span class="dot" style="background:var(--cool-bar)"></span>Possible (25-49%)</span>
+  <span class="leg"><span class="dot" style="background:var(--cold-bar)"></span>Peu probable (&lt;25%)</span>
+</div>
+<table class="prob">
+  <thead>
+    <tr>
+      <th style="width:38%">Sujet</th>
+      <th style="width:18%">Probabilité</th>
+      <th style="width:44%">Raisonnement</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Neurotica / abandon 1897 / naissance de la psychanalyse</td>
+      <td><div class="bar-w"><div class="bar" style="background:var(--hot-bar);width:92px"></div><span class="pct" style="color:var(--hot)">92 %</span></div></td>
+      <td>Présente dans <strong>5 sujets sur 6</strong>. Jamais manqué en S1. Question fondatrice du cours. Toujours construite autour de la lettre à Fliess du 21/09/1897.</td>
+    </tr>
+    <tr>
+      <td>Travail du rêve — définition + 4 mécanismes</td>
+      <td><div class="bar-w"><div class="bar" style="background:var(--hot-bar);width:88px"></div><span class="pct" style="color:var(--hot)">88 %</span></div></td>
+      <td>Présent dans <strong>5 sujets sur 6</strong>. Absent de la S1 2024-25 mais revenu en S2 2025. La S1 2025-26 est une nouvelle session — très probable.</td>
+    </tr>
+    <tr>
+      <td>Formations de l'inconscient — définition, 4 types, exemple TD</td>
+      <td><div class="bar-w"><div class="bar" style="background:var(--hot-bar);width:85px"></div><span class="pct" style="color:var(--hot)">85 %</span></div></td>
+      <td>Présent dans <strong>5 sujets sur 6</strong>. Structure de question fixe. Absent de la S2 2025 — retour très probable en S1 2026.</td>
+    </tr>
+    <tr>
+      <td>Pulsion — 4 termes (source, poussée, but, objet) + représentation/affect</td>
+      <td><div class="bar-w"><div class="bar" style="background:var(--hot-bar);width:82px"></div><span class="pct" style="color:var(--hot)">82 %</span></div></td>
+      <td>Présent dans <strong>4 sujets sur 6</strong>. Absent de la S2 2025. Libellé quasi identique à chaque fois. Priorité haute.</td>
+    </tr>
+    <tr>
+      <td>Complexe d'Œdipe — 3 conséquences sur l'adulte</td>
+      <td><div class="bar-w"><div class="bar" style="background:var(--hot-bar);width:80px"></div><span class="pct" style="color:var(--hot)">80 %</span></div></td>
+      <td>Présent dans <strong>4 sujets sur 6</strong> dont la S2 2025. Libellé toujours identique. Très probable même si récent.</td>
+    </tr>
+    <tr>
+      <td>Principe de plaisir (1920) — définition + phénomènes cliniques (PTSD, Fort-Da, compulsion)</td>
+      <td><div class="bar-w"><div class="bar" style="background:var(--warm-bar);width:68px"></div><span class="pct" style="color:var(--warm)">68 %</span></div></td>
+      <td>Présent dans <strong>4 sujets sur 6</strong> mais absent de la S2 2025. Baisse légère car jamais tombé deux fois de suite en S1.</td>
+    </tr>
+    <tr>
+      <td>Symptôme hystérique — définition, étiologie, exemple clinique, formation</td>
+      <td><div class="bar-w"><div class="bar" style="background:var(--warm-bar);width:65px"></div><span class="pct" style="color:var(--warm)">65 %</span></div></td>
+      <td>Tombé en S2 2025 sous une forme enrichie (théories étiologiques). Absent des S1. Peut revenir en S1 2026 sous cette même forme élargie.</td>
+    </tr>
+    <tr>
+      <td>Transfert — définition, exemple TD, obstacle et outil</td>
+      <td><div class="bar-w"><div class="bar" style="background:var(--warm-bar);width:60px"></div><span class="pct" style="color:var(--warm)">60 %</span></div></td>
+      <td>Présent dans <strong>3 sujets sur 6</strong>. Absent des deux dernières sessions. Retour possible.</td>
+    </tr>
+    <tr>
+      <td>Maladies mentales — uniquement liées aux expériences infantiles ?</td>
+      <td><div class="bar-w"><div class="bar" style="background:var(--warm-bar);width:55px"></div><span class="pct" style="color:var(--warm)">55 %</span></div></td>
+      <td>Tombé en S2 2025 <span class="badge b-hot">nouveau format</span>. Recroupe l'étiologie plurifactorielle (S1 2024-25). Question ouverte — peut revenir reformulée.</td>
+    </tr>
+    <tr>
+      <td>Aspects scandaleux de la théorie freudienne à leur publication</td>
+      <td><div class="bar-w"><div class="bar" style="background:var(--cool-bar);width:40px"></div><span class="pct" style="color:var(--cool)">40 %</span></div></td>
+      <td>Apparu pour la première fois en S2 2025 <span class="badge b-hot">nouveau</span>. Question ouverte et transversale. Peut revenir mais imprévisible.</td>
+    </tr>
+    <tr>
+      <td>Narcissisme — définition, primaire/secondaire, exemple libidinal</td>
+      <td><div class="bar-w"><div class="bar" style="background:var(--cool-bar);width:35px"></div><span class="pct" style="color:var(--cool)">35 %</span></div></td>
+      <td>Apparu dans 2 sujets mais jamais en S1. Tombé en S2 2025. Moins probable en S1 2026.</td>
+    </tr>
+    <tr>
+      <td>Petit Hans — aspects théoriques + symptôme phobique</td>
+      <td><div class="bar-w"><div class="bar" style="background:var(--cool-bar);width:28px"></div><span class="pct" style="color:var(--cool)">28 %</span></div></td>
+      <td>Tombé en S1 2024-25. Peu probable de retomber l'année suivante en S1.</td>
+    </tr>
+    <tr>
+      <td>Formation réactionnelle</td>
+      <td><div class="bar-w"><div class="bar" style="background:var(--cold-bar);width:20px"></div><span class="pct" style="color:var(--cold)">20 %</span></div></td>
+      <td>Tombé en S1 2024-25. Une seule occurrence. Peu probable de retomber immédiatement.</td>
+    </tr>
+    <tr>
+      <td>Post-freudiens (Klein, Winnicott, Lacan, Ferenczi)</td>
+      <td><div class="bar-w"><div class="bar" style="background:var(--cold-bar);width:12px"></div><span class="pct" style="color:var(--cold)">12 %</span></div></td>
+      <td>Jamais tombé directement. Présents dans les TD mais invisibles dans les questions d'examen.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ══════════════ QUESTIONS + RÉPONSES ══════════════ -->
+<div class="section-title">Réponses types — questions très probables (&gt;80%)</div>
+
+<!-- Q1 : Neurotica -->
+<div class="qr-card">
+  <div class="qr-head">
+    <div class="qr-proba"><span class="badge b-hot">92 %</span></div>
+    <div>
+      <div class="qr-qtitle">Le 21 septembre 1897, Freud écrit à Fliess : « je ne crois plus à ma neurotica ». Expliquez ce que désigne ce terme et en quoi son abandon peut marquer la naissance de la psychanalyse.</div>
+      <div class="qr-ref">Référence : S. Freud, « Lettre à Fliess du 21 septembre 1897 », in La Naissance de la psychanalyse, PUF, 2010.</div>
+    </div>
+  </div>
+  <div class="qr-body">
+    <h3>1. Ce qu'est la Neurotica</h3>
+    <p>La Neurotica désigne la première grande théorie étiologique de Freud sur les névroses, formulée entre 1894 et 1897. Selon cette théorie, toute névrose — en particulier l'hystérie — aurait pour cause un traumatisme sexuel réel subi dans l'enfance, avant la puberté, généralement une scène de séduction ou d'abus commis par un adulte ou un enfant plus âgé. Ce souvenir traumatique aurait été refoulé, c'est-à-dire mis à l'écart de la conscience, empêchant l'affect (l'émotion) associé de s'exprimer librement. Cet affect bloqué se transformerait alors en symptôme.</p>
+    <div class="def"><span class="label">Exemple clinique — le cas Emma (TD1)</span>Emma souffre d'une phobie des boutiques. Sous analyse, deux scènes émergent : à 12 ans, deux commis rient dans une boutique (cause apparente) ; à 8 ans, un commerçant l'avait attouchée (cause réelle, refoulée). À 8 ans, Emma ne comprenait pas la nature sexuelle de l'acte. À 12 ans, la scène des commis réactive par association le souvenir enfoui — c'est le mécanisme de l'après-coup (Nachträglichkeit). Ce cas illustre le principe central de la Neurotica : derrière le symptôme se cache un traumatisme sexuel réel de l'enfance.</div>
+
+    <h3>2. Les raisons de l'abandon en 1897</h3>
+    <p>Freud avance trois raisons dans sa lettre à Fliess :</p>
+    <ul>
+      <li><strong>Raison technique :</strong> il ne parvient pas toujours à trouver de scène d'abus au bout des analyses. Certaines cures échouent malgré la remémoration du trauma. Des patientes quittent le traitement.</li>
+      <li><strong>Raison statistique :</strong> si tous ses patients hystériques avaient été abusés, cela supposerait une prévalence extraordinaire de la perversion paternelle. Freud juge cela statistiquement impossible.</li>
+      <li><strong>Raison théorique fondamentale :</strong> dans l'inconscient, il n'existe pas d'indice de réalité. On ne peut pas distinguer un souvenir réel d'un fantasme. Les deux ont la même puissance psychique.</li>
+    </ul>
+
+    <h3>3. En quoi cet abandon marque la naissance de la psychanalyse</h3>
+    <p>En abandonnant la Neurotica, Freud opère trois déplacements fondateurs :</p>
+    <ul>
+      <li><strong>Sur le plan théorique :</strong> la cause du symptôme n'est plus un événement externe réel, mais la réalité psychique du sujet — ses désirs, fantasmes et représentations inconscients. Ce déplacement vers la subjectivité fonde la psychanalyse comme discipline autonome, irréductible à la neurologie.</li>
+      <li><strong>Sur le plan clinique :</strong> Freud découvre la sexualité infantile propre à l'enfant lui-même — ses désirs, pas seulement les actes subis. Ce sera le fondement des Trois essais sur la théorie sexuelle (1905).</li>
+      <li><strong>Sur le plan technique :</strong> si ce qui compte c'est la réalité psychique et non la vérité historique, il n'est plus nécessaire de « trouver » le souvenir traumatique réel. La méthode devient l'exploration des désirs inconscients par l'association libre.</li>
+    </ul>
+    <div class="ex"><span class="label">Formule à retenir</span>« Je ne crois plus à ma neurotica » — cette phrase marque le passage d'une psychanalyse-neurologue cherchant des faits objectifs à une psychanalyse du sujet, de ses désirs et de sa réalité psychique. C'est la naissance proprement dite de la psychanalyse.</div>
+  </div>
+</div>
+
+<!-- Q2 : Travail du rêve -->
+<div class="qr-card">
+  <div class="qr-head">
+    <div class="qr-proba"><span class="badge b-hot">88 %</span></div>
+    <div>
+      <div class="qr-qtitle">Après avoir rappelé la définition psychanalytique du rêve, expliquez en quoi consiste le « travail du rêve » et quels en sont les quatre mécanismes. Donnez deux exemples issus de textes étudiés en cours.</div>
+      <div class="qr-ref">Référence : S. Freud, Interprétation des rêves, PUF, 1976.</div>
+    </div>
+  </div>
+  <div class="qr-body">
+    <h3>1. Définition du rêve</h3>
+    <p>Pour Freud, le rêve est la « réalisation déguisée d'un désir refoulé ». Il est une formation de compromis entre un désir inconscient — qui cherche à s'exprimer — et la censure psychique — qui empêche son expression directe. C'est pourquoi le désir ne s'exprime jamais tel quel dans le rêve : il est déguisé, transformé, rendu méconnaissable. Le rêve a deux niveaux : le contenu manifeste (les images dont on se souvient au réveil) et le contenu latent (les désirs et pensées inconscientes que ces images expriment de façon détournée).</p>
+
+    <h3>2. Le travail du rêve</h3>
+    <p>Le travail du rêve désigne l'ensemble des opérations psychiques inconscientes qui transforment le contenu latent (les désirs) en contenu manifeste (les images du rêve). Son but est de déguiser suffisamment le désir pour passer la censure sans provoquer le réveil. Il comprend quatre mécanismes :</p>
+
+    <div class="def"><span class="label">Mécanisme 1 — La condensation</span>Plusieurs représentations inconscientes sont fusionnées en une seule image du rêve. Le contenu manifeste est plus court que le contenu latent — beaucoup de sens compressé dans peu d'images. Exemple (rêve d'Irma, TD3) : la figure d'Irma dans le rêve condense plusieurs femmes de la vie de Freud (sa patiente, une amie de la famille, sa gouvernante). Un seul personnage porte en lui plusieurs significations.</div>
+
+    <div class="def"><span class="label">Mécanisme 2 — Le déplacement</span>L'affect (l'émotion) se détache d'une représentation importante et se reporte sur une représentation secondaire, moins menaçante. Ce qui semble central dans le rêve n'est donc pas ce qui est vraiment important. Exemple (rêve de l'oncle à la barbe jaune, TD3) : Freud éprouve de la tendresse pour un oncle qu'il méprise en réalité. L'affect de mépris s'est déplacé — la tendresse masque le vrai contenu.</div>
+
+    <div class="def"><span class="label">Mécanisme 3 — La figurabilité symbolique</span>Le rêve transforme des pensées abstraites en images concrètes et sensorielles. Il utilise des métaphores, des symboles, des images visuelles pour représenter des idées. Exemple : les jambes paralysées d'Elisabeth von R. (TD2) symbolisent l'impossibilité morale de « faire un pas » vers son beau-frère. Le corps dit ce que les mots ne peuvent pas dire.</div>
+
+    <div class="def"><span class="label">Mécanisme 4 — L'élaboration secondaire</span>Une fois les trois opérations précédentes effectuées, l'inconscient met les éléments en récit cohérent. Il comble les lacunes, crée une apparence de logique. Elle intervient aussi au réveil quand on essaie de se souvenir : on reconstruit, on modifie le rêve sans le savoir. C'est le mécanisme qui explique que les rêves semblent avoir une histoire suivie.</div>
+
+    <div class="warn"><span class="label">Ne pas oublier</span>Ces mécanismes s'appliquent aussi aux autres formations de l'inconscient (symptômes, actes manqués). La surdétermination signifie qu'un élément du rêve a toujours plusieurs causes simultanées. L'ombilic du rêve désigne le noyau irréductible qui restera toujours inaccessible à l'interprétation.</div>
+  </div>
+</div>
+
+<!-- Q3 : Formations de l'ICS -->
+<div class="qr-card">
+  <div class="qr-head">
+    <div class="qr-proba"><span class="badge b-hot">85 %</span></div>
+    <div>
+      <div class="qr-qtitle">Qu'est-ce qu'une formation de l'inconscient ? Donnez quatre exemples généraux, puis décrivez et analysez un type particulier à partir d'un texte étudié en TD.</div>
+      <div class="qr-ref">Textes possibles : rêve d'Irma, oubli de Signorelli, Elisabeth von R., Petit Hans.</div>
+    </div>
+  </div>
+  <div class="qr-body">
+    <h3>1. Définition</h3>
+    <p>Une formation de l'inconscient est toute production psychique par laquelle l'inconscient parvient à s'exprimer de façon déguisée, malgré la censure. Elle exprime un conflit entre un désir inconscient (qui cherche à se satisfaire) et un interdit psychique (moral, social, pulsionnel) qui s'y oppose. Elle offre une satisfaction partielle et détournée au désir refoulé — ni trop directe (la censure la bloquerait) ni totalement absente (le désir se manifeste quand même). Freud montre que les mêmes mécanismes (condensation, déplacement, symbolisation) sont à l'œuvre dans toutes les formations de l'inconscient.</p>
+
+    <h3>2. Quatre types de formations</h3>
+    <ul>
+      <li><strong>Le rêve</strong> : réalisation déguisée d'un désir refoulé pendant le sommeil. La censure est affaiblie mais pas absente.</li>
+      <li><strong>Le symptôme</strong> : formation de compromis entre le désir et l'interdit. Le symptôme satisfait à la fois le désir (de façon détournée) et l'interdit (en faisant souffrir). Ex : paralysie hystérique.</li>
+      <li><strong>L'acte manqué</strong> : action involontaire (oubli, lapsus, erreur de geste) qui révèle un désir ou un conflit inconscient. Ex : oublier un rendez-vous avec quelqu'un qu'on n'a pas vraiment envie de voir.</li>
+      <li><strong>Le mot d'esprit</strong> (le trait d'esprit) : le désir se glisse dans une plaisanterie, un jeu de mots. La forme comique désamorce la censure.</li>
+    </ul>
+
+    <h3>3. Exemple analysé — l'oubli de Signorelli (TD3)</h3>
+    <div class="ex"><span class="label">Texte de référence</span>Freud, Psychopathologie de la vie quotidienne (1901), chap. 1 : « L'oubli des noms propres ».</div>
+    <p>Freud oublie le nom du peintre Signorelli (auteur de fresques célèbres à Orvieto). Des noms substitutifs surgissent spontanément : Botticelli, Boltraffio. Ce n'est pas un simple accident de mémoire.</p>
+    <p>Analyse : juste avant, en voyage, Freud avait eu une conversation sur la mort et la sexualité dans un contexte où il avait délibérément évité d'approfondir ces thèmes (contrainte sociale). Le mot « Signor » (monsieur en italien) était inconsciemment associé à ce thème refoulé. Pour éviter que ces représentations remontent à la conscience, l'appareil psychique a refoulé tout le bloc associatif contenant « Signor » — emportant avec lui le nom de Signorelli.</p>
+    <p>Les noms substitutifs (Botticelli, Boltraffio) partagent des syllabes avec Signorelli et viennent d'associations inconscientes. Ils ne sont pas aléatoires — ils sont un compromis entre l'oubli total et le souvenir total.</p>
+    <div class="cite">Ce cas illustre que l'oubli est une formation de l'inconscient : il est motivé par le refoulement, obéit aux mêmes mécanismes que le rêve (déplacement, condensation, substitution), et révèle indirectement ce qu'il cherchait à cacher.</div>
+  </div>
+</div>
+
+<!-- Q4 : Pulsion -->
+<div class="qr-card">
+  <div class="qr-head">
+    <div class="qr-proba"><span class="badge b-hot">82 %</span></div>
+    <div>
+      <div class="qr-qtitle">Définissez le concept de pulsion selon la métapsychologie freudienne, puis précisez cette définition à partir des quatre termes que Freud utilise dans « Pulsions et destins des pulsions ». Par quoi la pulsion nous est-elle connue dans la vie psychique ?</div>
+      <div class="qr-ref">Référence : S. Freud, « Pulsions et destins des pulsions », in Métapsychologie, Payot, 2007.</div>
+    </div>
+  </div>
+  <div class="qr-body">
+    <h3>1. Définition générale de la pulsion</h3>
+    <p>La pulsion (Trieb en allemand) est un concept limite entre le somatique et le psychique. Elle trouve sa source dans le corps — une excitation physiologique — mais s'exprime dans le psychisme. C'est ce qui la distingue fondamentalement de l'instinct : l'instinct est inné, universel, lié à un objet et un comportement fixes (le chien fait toujours le même geste pour enterrer un os). La pulsion est plastique : son objet est variable et acquis par l'expérience, son but peut être détourné, différé, transformé. La sexualité humaine est donc « dénaturée » — elle ne suit pas un programme biologique fixe.</p>
+
+    <h3>2. Les quatre termes</h3>
+    <div class="def"><span class="label">La source (Quelle)</span>Toujours une zone érogène du corps — une région corporelle dont la stimulation produit une excitation pulsionnelle. La source détermine le type de pulsion : orale (bouche), anale (anus), phallique, etc. La source est fixe et somatique — c'est la seule composante qui ne peut pas varier.</div>
+
+    <div class="def"><span class="label">La poussée (Drang)</span>La force, l'intensité, la pression constante exercée par la pulsion sur le psychisme. C'est l'aspect économique (quantitatif) de la pulsion. La poussée est incessante — contrairement à un stimulus extérieur, la pulsion ne peut pas être fuie. On ne peut pas s'éloigner de son propre corps.</div>
+
+    <div class="def"><span class="label">Le but (Ziel)</span>Toujours la satisfaction — c'est-à-dire la suppression de l'état d'excitation, le retour à l'équilibre. Le but peut être atteint directement ou de façon détournée : le but peut être inhibé (on ne satisfait pas directement la pulsion mais on la transforme en autre chose — sublimation) ou renversé (sadisme → masochisme).</div>
+
+    <div class="def"><span class="label">L'objet (Objekt)</span>Ce par quoi la pulsion atteint son but — ce qui satisfait. C'est la composante la plus variable des quatre. L'objet n'est pas fixé biologiquement : il est acquis par l'expérience, contingent, interchangeable. Un même désir peut investir des objets très différents selon l'histoire du sujet. C'est ce qui explique la diversité infinie de la vie sexuelle humaine.</div>
+
+    <h3>3. Par quoi la pulsion est-elle connue dans la vie psychique ?</h3>
+    <p>La pulsion est une force biologique — elle ne peut pas être directement observable dans le psychisme. Elle s'y manifeste via deux délégués psychiques :</p>
+    <ul>
+      <li><strong>La représentation</strong> : l'image mentale, le souvenir, la pensée qui traduit la pulsion dans le registre psychique. C'est la représentation qui peut être refoulée (envoyée dans l'ICS). Dans l'ICS : représentations de choses (images sensorielles). Dans le PCS/CS : représentations de mots.</li>
+      <li><strong>L'affect</strong> : la dimension émotionnelle et corporelle de la pulsion (ce qu'on ressent — tension, désir, angoisse, plaisir). Contrairement à la représentation, l'affect ne peut pas être refoulé directement — il cherche toujours d'autres destins : déplacement sur une autre représentation, conversion en symptôme corporel, transformation en angoisse.</li>
+    </ul>
+    <div class="warn"><span class="label">Distinction importante</span>Dans la phobie : la représentation (le père) est refoulée mais l'affect (l'angoisse) se déplace sur le cheval. Dans l'hystérie : la représentation est refoulée et l'affect se convertit en symptôme somatique. L'affect est toujours mobile — jamais supprimé.</div>
+  </div>
+</div>
+
+<!-- Q5 : Complexe d'Œdipe -->
+<div class="qr-card">
+  <div class="qr-head">
+    <div class="qr-proba"><span class="badge b-hot">80 %</span></div>
+    <div>
+      <div class="qr-qtitle">En quoi la traversée du complexe d'Œdipe constitue-t-elle une étape fondamentale du développement psycho-sexuel de l'enfant, et en quoi influence-t-elle le fonctionnement psychique de l'adulte ? Appuyez-vous sur trois conséquences particulières.</div>
+      <div class="qr-ref">Textes : Petit Hans, Disparition du complexe d'Œdipe, Trois essais.</div>
+    </div>
+  </div>
+  <div class="qr-body">
+    <h3>1. Le complexe d'Œdipe — définition et universalité</h3>
+    <p>Le complexe d'Œdipe désigne l'ensemble des désirs amoureux et hostiles que l'enfant éprouve envers ses parents entre 3 et 5 ans — pendant la phase phallique. Sous sa forme positive : amour pour le parent du sexe opposé et hostilité envers le parent du même sexe (rival). Sous sa forme négative : l'inverse. Ces deux formes coexistent à des degrés variables chez chaque sujet. Ce n'est pas une pathologie mais une étape normale et indispensable du développement. Freud choisit le mythe d'Œdipe (Sophocle) parce que l'émotion universelle que les spectateurs ressentent face à cette tragédie témoigne que ce scénario a été vécu par tous dans l'enfance.</p>
+    <p>Ce qui le résout : chez le garçon, l'angoisse de castration (peur de perdre son pénis comme punition) provoque le renoncement au désir pour la mère. Chez la fille, le processus est différent — l'envie du pénis et la relation à la mère sont au cœur du développement.</p>
+
+    <h3>2. Trois conséquences sur le fonctionnement psychique de l'adulte</h3>
+    <div class="def"><span class="label">Conséquence 1 — La formation du Surmoi</span>Quand le complexe d'Œdipe est refoulé, les interdits parentaux (inceste, parricide) sont intériorisés dans le psychisme. Ils ne viennent plus de l'extérieur (les parents qui punissent) mais de l'intérieur — une instance psychique qui juge, interdit, punit et récompense. C'est le Surmoi, « héritier du complexe d'Œdipe ». Plus le conflit oedipien a été intense, plus le Surmoi sera fort, exigeant, parfois sévère. À l'âge adulte, le Surmoi est source de culpabilité quand le Moi s'éloigne de l'idéal du moi, et de satisfaction morale quand il s'en rapproche.</div>
+
+    <div class="def"><span class="label">Conséquence 2 — L'identification</span>L'enfant renonce à ses désirs pour le parent du sexe opposé et s'identifie au parent du même sexe — qui passe de rival à modèle. Cette identification est structurante : elle permet de construire son identité, ses traits de caractère, ses valeurs. À l'âge adulte, ces identifications précoces continuent d'orienter nos relations, nos choix professionnels, nos aspirations. Le cas du Petit Hans (TD5) illustre ce mécanisme : Hans doit finalement renoncer à sa mère et s'identifier à son père pour sortir de la phobie.</div>
+
+    <div class="def"><span class="label">Conséquence 3 — Le choix d'objet</span>À la puberté, la libido se réoriente vers des objets extérieurs à la famille. Mais ce choix n'est jamais aléatoire : il est orienté par les premières expériences relationnelles oedipiennes. On cherche inconsciemment des traits communs avec les figures aimées de l'enfance — ou au contraire leurs opposés. C'est ce que Freud appelle la « retrouvaille » : on ne trouve jamais vraiment un objet nouveau, on retrouve toujours quelque chose des premiers objets. À l'âge adulte, nos préférences amoureuses portent la trace de l'Œdipe.</div>
+
+    <div class="cite">« Le complexe d'Œdipe joue un rôle fondamental dans la structuration de la personnalité et dans l'orientation du désir humain. » — Laplanche & Pontalis, Vocabulaire de la psychanalyse.</div>
+  </div>
+</div>
+
+<!-- ══════════════ QUESTIONS PROBABLES (50-79%) ══════════════ -->
+<div class="section-title">Réponses types — questions probables (50-79%)</div>
+
+<!-- Principe de plaisir -->
+<div class="qr-card">
+  <div class="qr-head">
+    <div class="qr-proba"><span class="badge b-warm">68 %</span></div>
+    <div>
+      <div class="qr-qtitle">En 1920, Freud remet en question la primauté du principe de plaisir. Après avoir rappelé sa définition, expliquez quels phénomènes cliniques ont poussé Freud à ce remaniement (citez et commentez au moins deux).</div>
+      <div class="qr-ref">Référence : S. Freud, « Au-delà du principe de plaisir », in Essais de psychanalyse, Payot, 2002.</div>
+    </div>
+  </div>
+  <div class="qr-body">
+    <h3>1. Définition du principe de plaisir</h3>
+    <p>Le principe de plaisir est le premier principe de fonctionnement de l'appareil psychique : le psychisme cherche à tout prix à éviter le déplaisir et à obtenir le plaisir. Freud emprunte à Fechner le principe de constance : le psychisme tend à maintenir son niveau d'excitation aussi bas que possible. Ce principe régit l'inconscient et le processus primaire. Il explique le refoulement : une représentation source de déplaisir est repoussée hors de la conscience. Il explique aussi le rêve : l'inconscient accomplit pendant le sommeil les désirs insatisfaits pendant la journée.</p>
+
+    <h3>2. Les phénomènes qui le remettent en cause</h3>
+    <div class="def"><span class="label">Phénomène 1 — La névrose traumatique (PTSD)</span>Des soldats revenus de la Première Guerre mondiale revivent inlassablement les scènes d'horreur dans leurs cauchemars et leurs comportements — bien après la fin du conflit. Ces reviviscences sont sources de déplaisir intense et involontaire. Si le psychisme cherchait uniquement le plaisir et fuyait le déplaisir, il éviterait ces souvenirs. Or il les répète. De plus, le rêve traumatique ne peut plus être expliqué par l'accomplissement d'un désir — il tente autre chose : lier rétroactivement une excitation qui a envahi le psychisme trop brutalement, sans que le pare-excitation ait pu la filtrer.</div>
+
+    <div class="def"><span class="label">Phénomène 2 — Le jeu du Fort-Da</span>Freud observe son petit-fils (18 mois) jeter une bobine au bout d'un fil en disant « Fort » (parti) puis la ramener en disant « Da » (là). L'enfant rejoue volontairement la disparition de sa mère — une expérience déplaisante — au lieu de l'éviter. Interprétation de Freud : en rejouant activement ce qui lui est arrivé passivement, l'enfant tente de maîtriser la situation. Il se donne l'illusion d'en être l'auteur. C'est une tentative de symbolisation — mettre en jeu ce qui est angoissant pour le rendre tolérable. Ce comportement résiste à l'explication par le seul principe de plaisir.</div>
+
+    <div class="def"><span class="label">Phénomène 3 — La compulsion de répétition dans la cure</span>Dans la cure psychanalytique, des patients répètent dans leur relation avec l'analyste (transfert) et dans leur vie quotidienne des situations douloureuses anciennes, au lieu de simplement s'en souvenir et d'en parler. Cette compulsion va à l'encontre du principe de plaisir et de la guérison. Elle signale l'existence d'une force plus profonde que le principe de plaisir — ce que Freud nommera la pulsion de mort (Thanatos) : tendance fondamentale du vivant à retourner vers l'état inorganique, vers le repos absolu.</div>
+
+    <div class="warn"><span class="label">Ce qu'il faut retenir</span>Le second dualisme pulsionnel (Éros vs Thanatos) ne remplace pas le premier — il s'y ajoute. Éros lie, unit, construit. Thanatos délie, désintègre. Ces deux forces sont toujours mêlées. La compulsion de répétition est l'expression clinique de la pulsion de mort.</div>
+  </div>
+</div>
+
+<!-- Symptôme hystérique -->
+<div class="qr-card">
+  <div class="qr-head">
+    <div class="qr-proba"><span class="badge b-warm">65 %</span></div>
+    <div>
+      <div class="qr-qtitle">Qu'est-ce que l'hystérie ? Quelles sont les théories étiologiques de l'hystérie selon la perspective freudienne ? À partir d'un cas clinique étudié en cours, décrivez un symptôme hystérique et proposez une explication de sa formation.</div>
+      <div class="qr-ref">Texte : S. Freud, « Mademoiselle Elisabeth von R. », in Études sur l'hystérie, PUF.</div>
+    </div>
+  </div>
+  <div class="qr-body">
+    <h3>1. Définition de l'hystérie</h3>
+    <p>L'hystérie est une classe de névrose caractérisée par des symptômes corporels réels (paralysies, douleurs intenses, cécité, mutisme, convulsions) sans lésion organique ou neurologique détectable. Les patients souffrent vraiment, mais leur corps est biologiquement intact. La cause est psychique : un conflit inconscient s'exprime à travers le corps. Charcot, à la Salpêtrière, a été le premier à prendre ces symptômes au sérieux sans les considérer comme simulés.</p>
+
+    <h3>2. Les théories étiologiques freudiennes</h3>
+    <ul>
+      <li><strong>Première théorie (Neurotica, 1894-1897) :</strong> l'hystérie vient d'un traumatisme sexuel réel subi dans l'enfance, refoulé. L'affect bloqué se convertit en symptôme corporel.</li>
+      <li><strong>Deuxième théorie (post-1897) :</strong> la cause n'est plus nécessairement un abus réel, mais un désir inconscient refoulé — un conflit entre un désir et les valeurs morales du sujet. Ce qui compte c'est la réalité psychique, pas la réalité historique.</li>
+    </ul>
+
+    <h3>3. Cas clinique — Elisabeth von R. (TD2)</h3>
+    <p>Elisabeth, 24 ans, souffre de douleurs chroniques aux jambes (astasie-abasie) sans lésion neurologique. Elle a soigné son père mourant, perdu sa sœur en couches, et s'est sacrifiée comme pilier de sa famille en refoulant ses propres désirs.</p>
+    <div class="def"><span class="label">Le mécanisme de formation du symptôme</span>Au chevet de sa sœur mourante, Elisabeth aperçoit son beau-frère et une pensée fulgurante l'envahit : « Maintenant il est libre et je peux devenir sa femme. » Ce désir amoureux est immédiatement jugé inacceptable (trahison de sa sœur, violation de ses valeurs morales) et refoulé. L'énergie psychique de ce désir ne disparaît pas : elle se convertit en douleur physique dans les jambes. C'est la conversion hystérique — le corps « dit » ce que les mots ne peuvent pas dire.</div>
+    <p>Deux notions supplémentaires éclairent ce cas :</p>
+    <ul>
+      <li><strong>La surdétermination :</strong> le symptôme a plusieurs causes superposées (deuil du père, inquiétude pour la mère, mort de la sœur). Chaque choc a chargé davantage la douleur initiale.</li>
+      <li><strong>La complaisance somatique :</strong> la douleur s'est fixée dans les jambes parce que cette zone était déjà sensibilisée par le contact quotidien avec les jambes malades du père pendant les soins. Le corps a « offert » ce terrain au conflit psychique.</li>
+    </ul>
+    <p>La guérison intervient quand Elisabeth parvient à mettre des mots sur son désir refoulé : l'affect bloqué se libère (abréaction), et la paralysie disparaît progressivement.</p>
+  </div>
+</div>
+
+<!-- Transfert -->
+<div class="qr-card">
+  <div class="qr-head">
+    <div class="qr-proba"><span class="badge b-warm">60 %</span></div>
+    <div>
+      <div class="qr-qtitle">Définissez la notion de transfert et proposez un exemple à l'aide d'un texte étudié en cours. Pourquoi constitue-t-il à la fois un obstacle et un outil dans la cure psychanalytique ?</div>
+      <div class="qr-ref">Référence : S. Freud, « Sur la dynamique du transfert » (1912), in La Technique psychanalytique.</div>
+    </div>
+  </div>
+  <div class="qr-body">
+    <h3>1. Définition du transfert</h3>
+    <p>Le transfert désigne le processus par lequel les désirs inconscients issus de relations passées (souvent infantiles) s'actualisent sur l'analyste dans le cadre de la cure. Chaque individu a développé dans l'enfance des « modèles internes » des figures de son entourage — ce que Freud appelle des imagos. Inconsciemment, il applique ces modèles aux nouvelles relations. Dans la cure, l'analyste reste discret et neutre — il crée un espace vide que le patient remplit de ses projections. Le patient perçoit l'analyste à travers le prisme de ses relations passées (parents, figures d'autorité).</p>
+    <p>Laplanche et Pontalis définissent le transfert comme « le processus par lequel les désirs inconscients s'actualisent sur certains objets dans le cadre de la relation analytique — répétition de prototypes infantiles vécue avec un fort sentiment d'actualité ».</p>
+
+    <h3>2. Exemple — Anna O. et Breuer (TD2)</h3>
+    <div class="ex"><span class="label">Première observation du transfert</span>Anna O. (Bertha Pappenheim) développe pendant sa cure avec Breuer un attachement intense, allant jusqu'à déclarer attendre un enfant de lui (grossesse nerveuse). Breuer, effrayé par ce transfert massif, interrompt le traitement et part en voyage avec sa femme. Pour Freud, c'est une erreur : ce transfert révélait précisément le rôle central de la sexualité refoulée dans l'hystérie. En fuyant plutôt qu'en analysant ce phénomène, Breuer a raté la principale découverte de leur collaboration. C'est la première observation clinique du transfert dans l'histoire de la psychanalyse.</div>
+
+    <h3>3. Le transfert comme obstacle</h3>
+    <p>Le transfert est un obstacle quand il prend la forme d'une résistance. Les moments les plus intenses de transfert coïncident souvent avec les moments où l'analyse approche de quelque chose de sensible — comme si le psychisme se défendait. Le patient peut tomber amoureux de son analyste (transfert positif intense) ou devenir hostile (transfert négatif) : dans les deux cas, il répète ses conflits passés avec l'analyste au lieu de s'en souvenir et d'en parler. L'énergie psychique est mobilisée dans ce jeu relationnel plutôt que dans le travail d'exploration.</p>
+
+    <h3>4. Le transfert comme outil</h3>
+    <p>Mais ce même transfert, bien analysé, devient la voie royale vers l'inconscient. Le patient ne se souvient pas directement de ses conflits infantiles — il les rejoue dans la relation analytique. Ce qui était abstrait et lointain (des souvenirs d'enfance) devient présent, vivant, observable. En rendant conscient ce que le patient projette sur lui et d'où cela vient, l'analyste permet au patient de comprendre ses propres fonctionnements inconscients. Le transfert rend le matériel inconscient plus accessible que les souvenirs eux-mêmes.</p>
+    <div class="cite">« Le patient ne se souvient pas de ce qui est refoulé et oublié, mais il le met en acte. Il le reproduit, non pas comme souvenir, mais comme action. » — Freud, Remémoration, répétition et perlaboration.</div>
+  </div>
+</div>
+
+<!-- Maladies mentales et expériences infantiles -->
+<div class="qr-card">
+  <div class="qr-head">
+    <div class="qr-proba"><span class="badge b-warm">55 %</span></div>
+    <div>
+      <div class="qr-qtitle">Selon la psychanalyse freudienne, les maladies mentales sont-elles uniquement liées à nos expériences infantiles ?</div>
+      <div class="qr-ref">Textes : « L'hérédité et l'étiologie des névroses » (1896) + « La sexualité dans l'étiologie des névroses » (1905).</div>
+    </div>
+  </div>
+  <div class="qr-body">
+    <h3>Réponse : non — l'étiologie est plurifactorielle</h3>
+    <p>La psychanalyse freudienne ne réduit pas les maladies mentales à une cause unique. Dès 1896, dans « L'hérédité et l'étiologie des névroses », Freud propose une classification rigoureuse des causes, distinguant trois niveaux :</p>
+    <ul>
+      <li><strong>Les conditions</strong> : facteurs nécessaires mais non spécifiques. L'hérédité en fait partie. Elle peut amplifier une névrose (« fil multiplicateur ») mais ne détermine pas sa forme particulière.</li>
+      <li><strong>Les causes concurrentes</strong> (ou accessoires) : traumatismes, émotions fortes, surmenage. Visibles et repérables par le patient, elles font passer la névrose de l'état latent à l'état manifeste. Mais non spécifiques.</li>
+      <li><strong>La cause spécifique</strong> : la seule qui détermine la forme précise de la névrose. Pour Freud, elle se trouve dans la vie sexuelle du sujet — actuelle (névroses actuelles) ou passée (psychonévroses).</li>
+    </ul>
+
+    <h3>Le rôle de l'enfance : central mais pas exclusif</h3>
+    <p>L'enfance joue un rôle fondamental via la sexualité infantile et le mécanisme de l'après-coup : un événement infantile acquiert rétroactivement sa charge traumatique à la puberté. Mais ce n'est pas l'enfance seule qui cause la maladie — c'est l'interaction entre :</p>
+    <ul>
+      <li>La constitution sexuelle (disposition pulsionnelle héritée)</li>
+      <li>Les expériences infantiles (fixations, traumatismes, complexe d'Œdipe)</li>
+      <li>Les facteurs actuels (stress, conflits relationnels, événements déclencheurs)</li>
+    </ul>
+    <p>Freud montre qu'un sujet avec une constitution forte peut tomber malade pour une cause spécifique faible, et inversement. Il n'y a jamais de fatalité biologique — la maladie se construit dans l'histoire singulière du sujet.</p>
+
+    <div class="warn"><span class="label">Ce que ça implique pour la thérapie</span>Si la cause était uniquement héréditaire → rien à faire. Parce que la cause est psychique et historique → un travail thérapeutique est possible. La psychanalyse repose sur : l'association libre (explorer l'inconscient), le transfert (outil et obstacle), la remémoration et la perlaboration (intégrer les conflits). La guérison ne vise pas à supprimer le symptôme mais à comprendre le conflit qu'il exprime.</div>
+  </div>
+</div>
+
+<!-- Aspects scandaleux -->
+<div class="qr-card">
+  <div class="qr-head">
+    <div class="qr-proba"><span class="badge b-cool">40 %</span></div>
+    <div>
+      <div class="qr-qtitle">Quels ont été les aspects de la théorie freudienne qui ont été considérés comme les plus scandaleux au moment de leur publication ? Pourquoi ?</div>
+      <div class="qr-ref">Question transversale — mobilise tout le cours.</div>
+    </div>
+  </div>
+  <div class="qr-body">
+    <h3>Contexte : la médecine et la société de la fin du XIXe siècle</h3>
+    <p>La théorie freudienne est née dans un contexte de positivisme médical (la maladie doit avoir une cause organique observable) et de morale victorienne stricte (la sexualité est une fonction biologique reproductrice, l'enfance est asexuée, la vie psychique est accessible à la conscience). Freud va heurter de front ces deux systèmes de valeurs.</p>
+
+    <h3>1. L'inconscient — scandale épistémologique</h3>
+    <p>Affirmer que le moi n'est pas maître en sa propre demeure — que nos actes, pensées et comportements sont déterminés par des forces qui nous échappent totalement — est une provocation pour la philosophie et la médecine de l'époque. La psychologie était synonyme de conscience. Freud inflige à l'humanité ce qu'il appelle la troisième blessure narcissique : après Copernic (la Terre n'est pas au centre de l'univers) et Darwin (l'homme n'est qu'un animal), l'homme n'est même pas maître de lui-même.</p>
+
+    <h3>2. La sexualité infantile — scandale moral</h3>
+    <p>Affirmer que l'enfant a une vie sexuelle dès ses premiers mois — que le nourrisson qui tète, l'enfant qui se touche, l'enfant qui a des fantasmes amoureux pour ses parents sont tous des manifestations d'une sexualité infantile normale — est profondément choquant pour la morale bourgeoise. L'enfance était fantasmée comme un paradis d'innocence et d'asexualité. Les Trois essais sur la théorie sexuelle (1905) sont reçus comme une attaque contre la pureté de l'enfance.</p>
+
+    <h3>3. Le complexe d'Œdipe — scandale culturel et familial</h3>
+    <p>Affirmer que tous les enfants ont des désirs sexuels pour le parent du sexe opposé et des fantasmes de mort envers le parent du même sexe est proprement insupportable pour une société fondée sur la sacralité de la famille. La réception de l'Interprétation des rêves (1900) est glaciale. Freud lui-même raconte que l'ouvrage a mis plusieurs années à se vendre.</p>
+
+    <h3>4. La Neurotica — scandale social</h3>
+    <p>La première théorie (1894-1897) — qui attribuait l'hystérie à des abus sexuels réels commis par des adultes — était scandaleuse pour une autre raison : elle impliquait que des pères, des oncles, des professeurs abusaient massivement des enfants. Les disciples de Charcot refusaient cette thèse. C'est aussi l'une des raisons de l'abandon de la Neurotica en 1897.</p>
+
+    <div class="cite">Ces scandales ont eu un effet paradoxal : ils ont assuré la diffusion de la psychanalyse bien au-delà du champ médical. La Psychopathologie de la vie quotidienne (1901) et son concept d'acte manqué sont devenus des idées populaires précisément parce qu'elles semblaient révéler quelque chose de vrai et d'universel sur la condition humaine.</div>
+  </div>
+</div>
+
+<p style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;color:var(--text3);text-align:center;margin-top:2rem;">UE 27 Psychanalyse · Probabilités & Réponses types · Session 1 Avril 2026 · Ctrl+P pour imprimer</p>
+
+</div>
+</body>
+</html>
